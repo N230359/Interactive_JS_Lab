@@ -1,27 +1,269 @@
-html{
-    font-size: 62.5%;
+
+/* =================================
+   1. BASIC PAGE STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-nav{
-    padding:2rem;
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    color: #333333;
+    line-height: 1.6;
+    font-size: 1.6rem;
+}
+
+/* =================================
+   2. HEADER
+================================= */
+
+header {
+    background: linear-gradient(135deg, #7b2d45, #c76b85);
+    color: white;
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+
+header h1 {
+    font-size: 3.2rem;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   3. NAVIGATION BAR
+================================= */
+
+nav {
+    padding: 2rem;
     display: flex;
-    gap:4rem;
-    color:blueviolet;
-    /*  */
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: #f4dce2;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
-a{  
+
+nav a {
+    color: #7b2d45;
     text-decoration: none;
-    transition:all 0.3s ease-out ;
-    &:hover{
-    transform:scale(1.1);
-    background-color:beige;
-    padding:0.5rem;
-    border-radius:5rem;
-    border: 2px solid white;
+    font-weight: bold;
+    transition: all 0.3s ease;
 }
+
+nav a:hover {
+    transform: scale(1.1);
+    background-color: #fff8f0;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
 }
-*{
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
+
+/* =================================
+   4. SECTION STYLING
+================================= */
+
+section {
+    background-color: white;
+    margin: 3rem auto;
+    padding: 3rem;
+    width: 90%;
+    max-width: 1100px;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    scroll-margin-top: 9rem;
+}
+
+section h2 {
+    color: #9b405e;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #f4dce2;
+    padding-bottom: 1rem;
+}
+
+section p {
+    margin-bottom: 1.5rem;
+}
+
+/* =================================
+   5. BUTTON STYLING
+================================= */
+
+button {
+    background-color: #a94468;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    margin: 0.8rem 0.5rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #7b2d45;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* =================================
+   6. INPUT FIELDS
+================================= */
+
+input {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid #d6a5b3;
+    border-radius: 0.6rem;
+    font-size: 1.5rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a94468;
+    box-shadow: 0 0 5px #e6b6c5;
+}
+
+/* =================================
+   7. FOOD MENU
+================================= */
+
+#foodItems {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+#foodItems > div {
+    background-color: #fff4f0;
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid #f0d2d9;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+#foodItems > div:hover {
+    transform: translateY(-4px);
+    transition: 0.3s;
+}
+
+/* =================================
+   8. SHOPPING CART
+================================= */
+
+#cart {
+    background-color: #fff8f0;
+    padding: 2rem;
+    margin-top: 2rem;
+    border-radius: 1rem;
+}
+
+#cart > div {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background-color: white;
+    border: 1px solid #f0d2d9;
+    border-radius: 0.8rem;
+}
+
+/* =================================
+   9. BILL DETAILS
+================================= */
+
+#subtotal,
+#gst,
+#discount,
+#total,
+#orderCount {
+    color: #9b405e;
+    font-weight: bold;
+}
+
+#total {
+    font-size: 2.2rem;
+}
+
+/* =================================
+   10. EVENT DEMONSTRATION
+================================= */
+
+#parentBox {
+    background-color: #f4dce2;
+    padding: 2rem;
+    margin-top: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+#childButton {
+    background-color: #7b2d45;
+}
+
+#eventOutput,
+#mouseOutput,
+#keyOutput,
+#functionOutput {
+    color: #7b2d45;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    background-color: #7b2d45;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    html {
+        font-size: 55%;
+    }
+
+    nav {
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    section {
+        width: 95%;
+        padding: 2rem;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    #foodItems {
+        grid-template-columns: 1fr;
+    }
+
 }

@@ -12,13 +12,13 @@
     <h1>Campus Canteen Ordering System</h1>
     <p>Welcome! Explore our Javascript laboratory Project.</p>
     <nav>
-        <a href="#">Home</a>
-        <a href="#">Javascript Variables & Scope</a>
-        <a href="#"> JavaScript Functions</a>
-        <a href="#">JavaScript Events</a>
-        <a href="#">JavaScript Event Triggers</a>
-        <a href="#">JavaScript Popup Boxes </a>
-        <a href="#">Food Menu & Shopping Cart </a>
+        <a href="#home">Home</a>
+        <a href="#variables">Javascript Variables & Scope</a>
+        <a href="#functions"> JavaScript Functions</a>
+        <a href="#events">JavaScript Events</a>
+        <a href="#triggers">JavaScript Event Triggers</a>
+        <a href="#popups">JavaScript Popup Boxes </a>
+        <a href="#menu">Food Menu & Shopping Cart </a>
     </nav>
 </header>
 <section id="home">
@@ -43,8 +43,105 @@
     </p>
 
     <button onclick="showMessage()">Click Me</button>
+    <input type="text" id="customerName" placeholder="Enter your name">
 
+<button onclick="greetCustomer(document.getElementById('customerName').value)">
+    Greet Me
+</button>
     <p id="functionOutput">Function output will appear here.</p>
 </section>
+<section id="events">
+    <h2>JavaScript Events</h2>
+
+    <p>
+        Events are actions that happen in a webpage.
+        JavaScript can respond to these actions.
+    </p>
+
+    <ul>
+        <li>Click – When a user clicks an element.</li>
+        <li>Mouseover – When a mouse moves over an element.</li>
+        <li>Keydown – When a keyboard key is pressed.</li>
+    </ul>
+    <button id="eventButton">Click to Test Event</button>
+
+<p id="eventOutput">Waiting for an event...</p>
+<!-- New paragraph for mouseover event -->
+<p id="mouseOutput">Move your mouse over this text.</p>
+
+<input type="text" id="keyInput" placeholder="Type something here">
+
+<p id="keyOutput">Waiting for keyboard input...</p>
+
+</section>
+<!-- Event Bubbling Demonstration -->
+
+<div id="parentBox">
+    Parent Box
+
+    <button id="childButton">Click Child Button</button>
+
+</div>
+<section id="triggers">
+    <h2>JavaScript Event Triggers</h2>
+
+    <p>
+        Event triggers are actions that cause JavaScript
+        code to execute.
+    </p>
+
+    <button onclick="alert('Button clicked!')">
+        Trigger Click Event
+    </button>
+    <!-- New button -->
+    <button id="changeButton">Change Background</button>
+</section>
+<section id="popups">
+    <h2>JavaScript Popup Boxes</h2>
+
+    <button onclick="alert('Welcome to Campus Canteen!')">
+        Alert Box
+    </button>
+
+    <button onclick="confirm('Do you want to continue?')">
+        Confirm Box
+    </button>
+
+    <button onclick="prompt('Enter your name:')">
+        Prompt Box
+    </button>
+    <button onclick="showPopup()">Custom Alert</button>
+    <button onclick="confirmOrderPopup()">Confirm Action</button>
+    <button onclick="getCustomerName()">Enter Your Name</button>
+</section>
+<section id="menu">
+    <h2>Food Menu & Shopping Cart</h2>
+
+    <h3>Available Food Items</h3>
+
+    <div id="foodItems">
+        <!-- Food items will be added here using JavaScript -->
+    </div>
+
+    <h3>Your Shopping Cart</h3>
+
+    <div id="cart">
+        <!-- Selected food items will appear here -->
+    </div>
+
+    <h3>Bill Summary</h3>
+
+    <p>Subtotal: ₹<span id="subtotal">0</span></p>
+    <p>GST: ₹<span id="gst">0</span></p>
+    <p>Discount: ₹<span id="discount">0</span></p>
+    <h3>Final Bill: ₹<span id="total">0</span></h3>
+
+    <button onclick="confirmOrder()">Place Order</button>
+    <p>Total Orders Placed: <span id="orderCount">0</span></p>
+</section>
+<footer>
+    <p>&copy; 2026 Campus Canteen. All Rights Reserved.</p>
+    <p>Made with ❤️ using HTML, CSS and JavaScript.</p>
+</footer>
 </body>
 </html>
