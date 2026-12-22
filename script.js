@@ -239,32 +239,62 @@ function getCustomerName() {
 // Food Menu Data
 
 const foodMenu = [
-    { id: 1, name: "Veg Fried Rice", price: 80 },
-    { id: 2, name: "Chicken Biryani", price: 150 },
-    { id: 3, name: "Masala Dosa", price: 60 },
-    { id: 4, name: "Sandwich", price: 50 },
-    { id: 5, name: "Fresh Juice", price: 40 }
+    {
+        id: 1,
+        name: "Veg Fried Rice",
+        price: 80,
+        image: "https://images.unsplash.com/photo-1687020836451-41977907509e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        id: 2,
+        name: "Chicken Biryani",
+        price: 150,
+        image: "https://images.unsplash.com/photo-1559528896-c5310744cce8?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        id: 3,
+        name: "Masala Dosa",
+        price: 60,
+        image: "https://images.unsplash.com/photo-1743517894265-c86ab035adef?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        id: 4,
+        name: "Sandwich",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1778362561139-84fc85c97fe0?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        id: 5,
+        name: "Fresh Juice",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1705322149807-f5ef99a313f9?auto=format&fit=crop&w=800&q=80"
+    }
 ];
 let cart =[] ;
 // Display Food Items
 
 function displayFoodMenu() {
 
-    let foodContainer = document.getElementById("foodItems");
+    const foodContainer = document.getElementById("foodItems");
 
-    for (let i = 0; i < foodMenu.length; i++) {
+    foodContainer.innerHTML = "";
 
-        foodContainer.innerHTML += `
-            <div>
-                <h3>${foodMenu[i].name}</h3>
-                <p>Price: ₹${foodMenu[i].price}</p>
-                <button onclick="addToCart(${foodMenu[i].id})">
-    Add to Cart
-</button>
-            </div>
+    foodMenu.forEach(function(food) {
+
+        const foodCard = document.createElement("div");
+
+        foodCard.innerHTML = `
+            <img src="${food.image}" alt="${food.name}">
+            <h3>${food.name}</h3>
+            <p>Price: ₹${food.price}</p>
+            <button onclick="addToCart(${food.id})">
+                Add to Cart
+            </button>
         `;
 
-    }
+        foodContainer.appendChild(foodCard);
+
+    });
 }
 
 // Call the function
@@ -514,15 +544,3 @@ setTimeout(function() {
 
 }, 5000);
 
-// Custom Event Demonstration
-
-const canteenEvent = new Event("foodReady");
-
-document.addEventListener("foodReady", function() {
-
-    alert("Your food is ready! Please collect it.");
-
-});
-
-// Trigger the custom event
-document.dispatchEvent(canteenEvent);
