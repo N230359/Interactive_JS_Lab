@@ -554,4 +554,16 @@ setTimeout(function() {
     console.log("Click event listener removed!");
 
 }, 5000);
-
+// Typewriter.js Animation
+const typewriter = new Typewriter('#typewriter', {
+    strings: [
+        'Welcome to RGUKT Canteen!',
+        'Order Your Favourite Food!',
+        'Fresh Food, Happy Campus!',
+        'Delicious Food at Affordable Prices!'
+    ],
+    autoStart: true,
+    loop: true,
+    delay: 75,
+    deleteSpeed: 50
+});

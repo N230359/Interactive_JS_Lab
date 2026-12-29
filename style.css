@@ -323,3 +323,120 @@ header {
     font-size: 1.8rem;
     text-shadow: 1px 1px 4px black;
 }
+/* Typewriter Animation */
+#typewriter {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 1.5rem;
+    min-height: 4rem;
+    text-shadow: 2px 2px 5px black;
+}
+/* Premium Glow Animation */
+#home {
+    position: relative;
+    overflow: hidden;
+}
+
+.food-animation {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    display: flex;
+    gap: 15px;
+}
+
+.food-animation span {
+    font-size: 40px;
+    animation: floatFood 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatFood {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-30px);
+    }
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 215, 150, 0.35),
+        transparent 70%
+    );
+    top: 10%;
+    left: -100px;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: glowMove 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* @keyframes glowMove {
+    from {
+        transform: translateX(0);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: translateX(300px);
+        opacity: 1;
+    }
+} */
+
+
+#home {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Floating Food Animation */
+
+.food-animation {
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    z-index: 5;
+}
+
+.food-animation span {
+    font-size: 3.5rem;
+    display: inline-block;
+    animation: floatFood 3s ease-in-out infinite alternate;
+}
+
+.food-animation span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.food-animation span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.food-animation span:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+.food-animation span:nth-child(5) {
+    animation-delay: 2s;
+}
+
+@keyframes floatFood {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-25px);
+    }
+}
