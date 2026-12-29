@@ -43,6 +43,17 @@ if (true) {
     console.log(college);
     console.log(department);
     console.log(year);
+
+    // Display variable values on the webpage
+    document.getElementById("variableOutput").innerHTML = `
+        <h3>Variable Output</h3>
+        <p>Canteen Name: ${canteenName}</p>
+        <p>Total Orders: ${totalOrders}</p>
+        <p>GST Rate: ${gstRate}%</p>
+        <p>College: ${college}</p>
+        <p>Department: ${department}</p>
+        <p>Year: ${year}</p>
+    `;
 }
 
 // Accessing var outside the block
