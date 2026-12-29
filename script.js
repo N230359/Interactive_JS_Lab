@@ -293,6 +293,7 @@ function displayFoodMenu() {
     foodMenu.forEach(function(food) {
 
         const foodCard = document.createElement("div");
+        foodCard.setAttribute("data-aos", "fade-up");
 
         foodCard.innerHTML = `
             <img src="${food.image}" alt="${food.name}">
@@ -364,7 +365,7 @@ function displayCart() {
     for (let i = 0; i < cart.length; i++) {
 
         cartContainer.innerHTML += `
-            <div>
+            <div data-aos="fade-up">
                 <h3>${cart[i].name}</h3>
                 <p>Price: ₹${cart[i].price}</p>
                 <p>Quantity: ${cart[i].quantity}</p>
@@ -566,4 +567,11 @@ const typewriter = new Typewriter('#typewriter', {
     loop: true,
     delay: 75,
     deleteSpeed: 50
+});
+
+// Initialize AOS Animation
+AOS.init({
+    duration: 1000,
+    once: false,
+    offset: 100
 });
