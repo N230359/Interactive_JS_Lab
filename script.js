@@ -294,7 +294,7 @@ function displayFoodMenu() {
 
         const foodCard = document.createElement("div");
         foodCard.setAttribute("data-aos", "fade-up");
-
+        foodCard.setAttribute("data-tilt", "");
         foodCard.innerHTML = `
             <img src="${food.image}" alt="${food.name}">
             <h3>${food.name}</h3>
@@ -574,4 +574,12 @@ AOS.init({
     duration: 1000,
     once: false,
     offset: 100
+});
+
+// Initialize Vanilla Tilt
+VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+    max: 8,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.2
 });
